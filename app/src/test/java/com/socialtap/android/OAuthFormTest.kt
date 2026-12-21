@@ -5,6 +5,13 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class OAuthFormTest {
+    @Test
+    fun deviceNameIsSafeAndRecognizable() {
+        assertEquals("Pixel 9", oauthDeviceName("  Pixel\u202e\n 9 "))
+        assertEquals("Android device", oauthDeviceName("未知"))
+        assertEquals("Android device", oauthDeviceName(null))
+        assertEquals(64, oauthDeviceName("X".repeat(90)).length)
+    }
 
     @Test
     fun findsCsrfTokenInHiddenInput() {

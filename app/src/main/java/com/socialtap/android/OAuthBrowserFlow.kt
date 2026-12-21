@@ -75,8 +75,10 @@ class OAuthBrowserFlow(private val api: SocialTapApi) {
         val state = Pkce.randomString(32)
         val challenge = Pkce.challengeFor(verifier)
         val scopes = (Config.REQUIRED_SCOPES + Config.OPTIONAL_SCOPES).joinToString(" ")
+        val device = oauthDeviceName(android.os.Build.MODEL)
         val query = listOf(
             "response_type" to "code",
+            "device_name" to device,
             "client_id" to Config.OAUTH_CLIENT_ID,
             "redirect_uri" to Config.REDIRECT_URI,
             "scope" to scopes,
@@ -102,6 +104,7 @@ class OAuthBrowserFlow(private val api: SocialTapApi) {
 
         val form = FormBody.Builder()
             .add("response_type", "code")
+            .add("device_name", device)
             .add("client_id", Config.OAUTH_CLIENT_ID)
             .add("redirect_uri", Config.REDIRECT_URI)
             .add("scope", scopes)

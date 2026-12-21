@@ -93,6 +93,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             .appendQueryParameter("client_id", Config.OAUTH_CLIENT_ID)
             .appendQueryParameter("redirect_uri", Config.REDIRECT_URI)
             .appendQueryParameter("scope", scopes)
+            .appendQueryParameter("device_name", oauthDeviceName(android.os.Build.MODEL))
             .appendQueryParameter("state", state)
             .appendQueryParameter("code_challenge", Pkce.challengeFor(verifier))
             .appendQueryParameter("code_challenge_method", "S256")
